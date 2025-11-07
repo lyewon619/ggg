@@ -10,6 +10,6 @@
   </settings>
 
   <typeAliases>
-    <typeAlias type="com.example.demo.SkillRecommend.dto.SkillRecommend" alias="SkillRecommend" />
+    <typeAlias type="com.example.demo.dto.LearningPlan" alias="LearningPlan" />
   </typeAliases>
 </configuration>

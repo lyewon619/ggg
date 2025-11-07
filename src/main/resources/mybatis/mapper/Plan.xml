@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper 
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" 
+  "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.example.demo.dao.LearningPlanDao">
+  <insert id="insert" parameterType="com.example.demo.dto.LearningPlan">
+    INSERT INTO learning_plan (job, title, weekly_hours, purposes, skills, progress)
+    VALUES (#{job}, #{title}, #{weeklyHours}, 
+      CAST(#{purposesJson} AS jsonb), 
+      CAST(#{skillsJson} AS jsonb), 
+      #{progress}
+    )
+  </insert>
+
+  <!--JSONB 필드를 문자열로 매핑했을 경우 null값으로 나옴. xml에서 text로 변환할 수 있고 service단에서도 가능함-->
+  <select id="selectPlanById" parameterType="Long" resultType="com.example.demo.dto.LearningPlanResponse">
+    SELECT plan_id, job, title, weekly_hours, purposes::text, skills::text, progress, created_at, updated_at
+    FROM learning_plan
+    WHERE plan_id = #{planId}
+  </select>
+
+</mapper>

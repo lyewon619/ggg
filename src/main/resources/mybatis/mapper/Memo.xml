@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper 
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" 
+  "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.example.demo.dao.LearningMemoDao">
+
+  <insert id="insert" parameterType="com.example.demo.dto.LearningMemoRequest">
+    INSERT INTO learning_memo (day_id, memo_content)
+    VALUES (#{dayId}, #{memoContent})
+  </insert>
+
+  <!-- <select id="selectMemoByMemoId" parameterType="Long" resultType="com.example.demo.dto.LearningMemo">
+    SELECT * 
+    FROM learning_memo
+    WHERE memo_id = #{memoId}
+  </select> -->
+
+  <!--memoId로 week/day/memo 조인 조회-->
+  <select id="selectMemoTopicByMemoId" parameterType="Long">
+    SELECT w.topic, d.content, m.memo_content
+    FROM learning_memo m
+    JOIN learning_day d ON m.day_id = d.day_id
+    JOIN learning_week w ON d.week_id = w.week_id
+    WHERE m.memo_id = #{memoId}
+  </select>
+
+  <!--feedback update-->
+  <update id="updateFeedback">
+    UPDATE learning_memo
+    SET verified = #{verified},
+        feedback = #{feedback},
+        updated_at = NOW()
+    WHERE memo_id = #{memoId}
+  </update>
+
+
+</mapper>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper 
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" 
+  "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.example.demo.dao.RoadmapDao">
+  <!--week-->
+  <insert id="insertWeek" parameterType="com.example.demo.dto.LearningRoadmapWeek" useGeneratedKeys="true" keyProperty="weekId" keyColumn="week_id">
+    INSERT INTO learning_week (plan_id, week_number, topic, goal, status)
+    VALUES (#{planId}, #{weekNumber}, #{topic}, #{goal}, #{status})
+  </insert>
+  
+
+  <!--day-->
+  <insert id="insertDay" parameterType="com.example.demo.dto.LearningRoadmapDay">
+    INSERT INTO learning_day (week_id, day_label, content, status)
+    VALUES (#{weekId}, #{dayLabel}, #{content}, #{status})
+  </insert>
+
+</mapper>
